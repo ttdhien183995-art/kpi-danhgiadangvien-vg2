@@ -124,7 +124,7 @@ nav .in{justify-content:center}
 window.KPI_API='';
 /* ===== Lớp kết nối Google Sheets (chỉ chạy khi có KPI_API và không mở trong claude.ai) ===== */
 (function(){
- const API=window.KPI_API||'';
+ const API=window.KPI_API||'https://script.google.com/macros/s/AKfycbzuSZ4RCajveQql9_OmTYFDG181MECADD_0jbwrk4uULIkGuMzUs1i8b2lAzyTVD5ku/exec';
  if(!API||typeof claude!=='undefined')return;
  window.KPI_REMOTE=true;
  const post=async o=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();if(j.error)throw new Error(j.error);return j;};
